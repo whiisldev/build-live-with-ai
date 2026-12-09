@@ -1,0 +1,9 @@
+# Generated on the day: never commit
+server/keys.json
+server/keys-PRIVATE.csv
+server/webui.key
+server/cards.html
+*.log
+__pycache__/
+.ipynb_checkpoints/
+action_items.csv
