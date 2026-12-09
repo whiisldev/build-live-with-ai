@@ -1,0 +1,54 @@
+MEETING TRANSCRIPT (fictional, for workshop practice)
+Prairie Parcel: Weekly Product Sync
+Date: Monday, December 7, 2026, 10:00 AM (video call)
+Attendees: Sam Lee (CEO), Priya Nair (Engineering Lead), Kofi Mensah (Design), Alex Fontaine (Customer Success)
+
+Sam: Morning everyone. Short one today. I want to talk about the launch date for the rural delivery feature, the bug Alex flagged, and whether we hire the contractor.
+
+Priya: Let me start with the bug because it affects the launch. When a driver loses signal for more than two minutes, the app sometimes marks the parcel as delivered even though they haven't scanned it. We've seen it 11 times in the last two weeks. All in the Interlake area, which makes sense, signal is patchy up there.
+
+Alex: And we've had three customer complaints about it. One of them was a pharmacy, so that's a big deal for us. They're threatening to switch providers.
+
+Sam: How long to fix?
+
+Priya: I think three to four days. The fix is to queue the scan locally and only mark delivered once the scan syncs. The tricky part is testing it, we need to simulate dropped signal.
+
+Sam: Okay. Then the fix is priority one. Everything else waits. Alex, can you call the pharmacy today and let them know we found the cause and have a fix coming?
+
+Alex: Yes, I'll call them this afternoon.
+
+Sam: Now the launch. We said December 14 for the rural delivery feature. Is that still realistic?
+
+Priya: Not with the bug fix in front of it. I'd say January 11 is realistic. I don't want to launch right before the holidays anyway, support will be thin.
+
+Kofi: Agreed. Also, I haven't finished the onboarding screens for drivers. I need about a week, and I need final copy from someone.
+
+Sam: Okay. I hate moving it, but January 11 it is. Kofi, who's writing the copy?
+
+Kofi: That's my question. Last time marketing did it, but we don't have a marketing person right now.
+
+Sam: That's where the contractor comes in. I talked to a freelance writer, she charges $85 an hour, estimates about 20 hours for the onboarding copy and the launch email.
+
+Priya: That's $1,700. Seems fine to me.
+
+Alex: I'd rather she also writes the help-centre articles. Customers keep asking the same five questions.
+
+Sam: Let's start with the onboarding and launch email, and if she's good, we extend to the help centre. I'll send her the contract today.
+
+Kofi: Can I get a draft by December 18? Then I have time before the holidays.
+
+Sam: I'll ask for that.
+
+Priya: One thing I want to flag. We're still running the database on the old plan. If the rural launch goes well, we'll hit the storage limit by February. Upgrading costs about $400 more a month.
+
+Sam: Let's not decide that today. Put together the numbers and we'll look at it in the first January sync.
+
+Priya: Fine.
+
+Alex: Also, are we doing anything for customers over the holidays? Some competitors are offering free delivery on December 26 and 27.
+
+Sam: Good question. I don't know yet. Let's think about it and decide on Thursday's call.
+
+Sam: Okay, that's it. Thanks everyone.
+
+(Call ends 10:27 AM.)
