@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start everything on the pod: vLLM (private), gateway (:4000), Open WebUI (:8080).
+# Start everything on the pod: vLLM (private) and the gateway (:4000).
 # Run from the kit's server folder after pod-setup.sh and make_keys.py:
 #   bash start.sh
 set -euo pipefail
@@ -14,7 +14,6 @@ LOGS=/workspace/logs
 mkdir -p "$LOGS"
 
 [ -f keys.json ] || { echo "keys.json missing: run make_keys.py first"; exit 1; }
-[ -f webui.key ] || { echo "webui.key missing: run make_keys.py first"; exit 1; }
 
 wait_for() {  # url, name, seconds
   for _ in $(seq 1 "$3"); do
@@ -44,32 +43,8 @@ if ! curl -sf http://127.0.0.1:4000/health >/dev/null 2>&1; then
 fi
 wait_for http://127.0.0.1:4000/health gateway 30
 
-if ! curl -sf http://127.0.0.1:8080/health >/dev/null 2>&1; then
-  echo "== Starting Open WebUI on :8080 (first start takes 1-3 minutes)"
-  [ -f /workspace/webui-secret ] || head -c 32 /dev/urandom | base64 > /workspace/webui-secret
-  DATA_DIR=/workspace/webui-data \
-  WEBUI_SECRET_KEY="$(cat /workspace/webui-secret)" \
-  WEBUI_NAME="MAIT UG Build Live" \
-  ENABLE_OLLAMA_API=False \
-  OPENAI_API_BASE_URL=http://127.0.0.1:4000/v1 \
-  OPENAI_API_KEY="$(cat webui.key)" \
-  DEFAULT_MODELS="$SERVED_NAME" \
-  ENABLE_SIGNUP=True \
-  DEFAULT_USER_ROLE=user \
-  ENABLE_COMMUNITY_SHARING=False \
-  ENABLE_EVALUATION_ARENA_MODELS=False \
-  ENABLE_TAGS_GENERATION=False \
-  ENABLE_FOLLOW_UP_GENERATION=False \
-  ENABLE_AUTOCOMPLETE_GENERATION=False \
-  RAG_FULL_CONTEXT=True \
-  nohup /workspace/venv-webui/bin/open-webui serve --host 0.0.0.0 --port 8080 \
-    > "$LOGS/webui.log" 2>&1 &
-fi
-wait_for http://127.0.0.1:8080/health "Open WebUI" 300
 
 POD="${RUNPOD_POD_ID:-YOUR-POD-ID}"
 echo
 echo "All up."
-echo "  Code track API:     https://$POD-4000.proxy.runpod.net/v1"
-echo "  No-code workspace:  https://$POD-8080.proxy.runpod.net"
-echo "Sign up in the workspace NOW: the first account becomes the admin."
+echo "  Workshop API (put this in the notebook):  https://$POD-4000.proxy.runpod.net/v1"

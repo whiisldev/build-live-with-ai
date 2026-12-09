@@ -10,7 +10,7 @@ In one hour, attendees build a **meeting-notes assistant** on an open model runn
 |---|---|
 | `notebook/build-live-with-ai.ipynb` | The code-track notebook (Google Colab or any Jupyter). Works with any OpenAI-compatible API: set `BASE_URL` and `API_KEY`. |
 | `samples/` | Three fictional meeting transcripts to practise on. |
-| `server/` | How we served the room: vLLM on one GPU, a small key gateway with fair-use limits, and Open WebUI for the no-code track. |
+| `server/` | How we served the room: vLLM on one GPU, and a small key gateway with fair-use limits. |
 
 ## Try it at home
 
@@ -26,8 +26,8 @@ Then in the notebook set `BASE_URL = "http://localhost:11434/v1"` and use any te
 
 ```
 bash server/pod-setup.sh                       # one-time install, ~15 min
-cd server && python make_keys.py --workspace-url https://maitug.ai/chat --notebook-url https://maitug.ai/build
-bash start.sh                                  # vLLM (private), gateway :4000, Open WebUI :8080
+cd server && python make_keys.py --notebook-url https://maitug.ai/build
+bash start.sh                                  # vLLM (private) and the gateway on :4000
 python loadtest.py --api-url https://<POD>-4000.proxy.runpod.net/v1 --users 25
 ```
 
