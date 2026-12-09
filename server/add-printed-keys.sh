@@ -5,7 +5,10 @@ data = json.load(open("keys.json"))
 have = {k["sha256"] for k in data["keys"]}
 new = [k for k in add if k["sha256"] not in have]
 data["keys"].extend(new)
+for k in data["keys"]:
+    if k.get("rpm") == 20:
+        k["rpm"] = 40   # attendee keys: room for the temperature step
 json.dump(data, open("keys.json.tmp", "w"), indent=1)
 os.replace("keys.json.tmp", "keys.json")
-print(f"Added {len(new)} printed keys. Total keys now: {len(data['keys'])}")
+print(f"Added {len(new)} printed keys. Total keys now: {len(data['keys'])}. Attendee limit: 40 requests a minute.")
 PYEOF
