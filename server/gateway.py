@@ -114,7 +114,18 @@ async def chat(request: Request):
         return error
     name = entry["name"]
 
-    raw = await request.body()
+    # Refuse oversized requests before reading them into memory.
+    try:
+        declared = int(request.headers.get("content-length") or 0)
+    except ValueError:
+        declared = 0
+    if declared > MAX_BODY:
+        return _err(413, f"That request is too large (limit {MAX_BODY // 1024} KB). Try a shorter document.", "too_large")
+    raw = b""
+    async for chunk in request.stream():
+        raw += chunk
+        if len(raw) > MAX_BODY:
+            break
     if len(raw) > MAX_BODY:
         return _err(413, f"That request is too large (limit {MAX_BODY // 1024} KB). Try a shorter document.", "too_large")
     try:
